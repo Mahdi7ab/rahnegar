@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d22">
-  <title>تمرین مصاحبه | راه‌نگار</title>
+  <title>Interview Practice | Rahnegar</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="manifest" href="./app.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -12,45 +12,50 @@
 </head>
 <body>
 <main class="practice">
-  <header><a class="brand" href="./">راه‌نگار</a><a href="./">بازگشت به مسیر</a></header>
-  <h1>تمرین مصاحبه</h1>
-  <p class="practice-intro">اول بدون نگاه‌کردن به جواب، بلند پاسخ بده؛ بعد با نمونه مقایسه کن.</p>
-  <p id="offline-status" class="offline-status muted" role="status">در حال آماده‌سازی نسخهٔ آفلاین…</p>
+  <header><a class="brand" href="./">Rahnegar</a><a href="./">Back to the trail</a></header>
+  <h1 id="practice-title">Interview Practice</h1>
+  <nav class="deck-nav" aria-label="Interview practice sections">
+    <a id="bank-link" href="./practice.html">Question Bank</a>
+    <a id="english-link" href="./practice.html?mode=english">English Sessions</a>
+  </nav>
+  <p class="practice-intro" id="practice-intro">Answer aloud first, then compare your answer with the sample.</p>
+  <p id="offline-status" class="offline-status muted" role="status">Preparing for offline use…</p>
   <p id="practice-progress" class="practice-progress" aria-live="polite"></p>
-  <div class="practice-filters" aria-label="فیلترهای بانک سؤال" role="group">
-    <div><label for="topic">موضوع</label><select id="topic"><option value="">همهٔ موضوع‌ها</option></select></div>
-    <div><label for="language">زبان کارت</label><select id="language"><option value="fa">فارسی</option><option value="en">English</option><option value="both">فارسی و انگلیسی</option></select></div>
+  <div class="practice-filters" aria-label="Question filters" role="group">
+    <div><label for="topic" id="topic-label">Topic</label><select id="topic"><option value="">All topics</option></select></div>
+    <div><label for="language">Card language</label><select id="language"><option value="en">English</option><option value="fa">Persian</option><option value="both">English + Persian</option></select></div>
     <details class="practice-search">
-      <summary>جست‌وجو و مرور <span id="advanced-active" hidden>· فعال</span></summary>
-      <label for="search">جست‌وجوی سؤال</label><input id="search" type="search" dir="auto" placeholder="مثلاً Angular یا کش">
-      <label class="review-toggle"><input id="review-only" type="checkbox"> فقط سؤال‌های نیازمند تکرار</label>
+      <summary>Search and review <span id="advanced-active" hidden>· active</span></summary>
+      <label for="search">Search questions</label><input id="search" type="search" dir="auto" placeholder="e.g. Angular or caching">
+      <label class="review-toggle"><input id="review-only" type="checkbox"> Only questions marked for review</label>
     </details>
   </div>
   <p id="deck-empty" class="practice-panel" role="status" hidden></p>
-  <article class="practice-panel" id="practice-card" aria-label="کارت تمرین" hidden>
+  <article class="practice-panel" id="practice-card" aria-label="Practice card" hidden>
     <div class="practice-meta"><span id="card-topic"></span><span id="card-count" aria-live="polite"></span></div>
     <h2 id="card-question" tabindex="-1"></h2>
-    <button id="reveal" type="button" aria-expanded="false" aria-controls="solution">نمایش پاسخ نمونه</button>
+    <button id="reveal" type="button" aria-expanded="false" aria-controls="solution">Show sample answer</button>
     <section id="solution" aria-labelledby="solution-title" hidden>
-      <h3 id="solution-title">پاسخ نمونه</h3>
+      <h3 id="solution-title">Sample answer</h3>
       <div id="card-answer"></div>
-      <div class="practice-rating" aria-label="ارزیابی پاسخ خودم" role="group">
-        <button type="button" class="ghost" id="review" aria-pressed="false">نیاز به تکرار</button>
-        <button type="button" class="ghost" id="known" aria-pressed="false">بلدم</button>
+      <div class="practice-rating" aria-label="Rate your answer" role="group">
+        <button type="button" class="ghost" id="review" aria-pressed="false">Needs review</button>
+        <button type="button" class="ghost" id="known" aria-pressed="false">I know it</button>
       </div>
     </section>
-    <nav class="practice-nav" aria-label="جابه‌جایی بین سؤال‌ها">
-      <button type="button" class="ghost" id="previous">سؤال قبلی</button>
-      <button type="button" class="ghost" id="next-card">سؤال بعدی</button>
+    <nav class="practice-nav" aria-label="Question navigation">
+      <button type="button" class="ghost" id="previous">Previous question</button>
+      <button type="button" class="ghost" id="next-card">Next question</button>
+      <button type="button" id="next-session" hidden>Next session</button>
     </nav>
   </article>
   <p id="practice-notice" role="status"></p>
   <details class="practice-help">
-    <summary>چطور روی گوشی نصب کنم؟</summary>
-    <p>بار اول با اینترنت بازش کن و صبر کن تا پیام «آمادهٔ استفادهٔ آفلاین» ظاهر شود. در اندروید از منوی Chrome گزینهٔ Install یا Add to Home screen و در آیفون از منوی اشتراک‌گذاری Safari گزینهٔ Add to Home Screen را بزن.</p>
-    <p>اگر از آیکون نصب‌شده وارد می‌شوی، همان‌جا هم یک‌بار آنلاین بازش کن و پیام آمادگی را ببین. بعد حالت پرواز را امتحان کن.</p>
+    <summary>How do I install this on my phone?</summary>
+    <p>Open the app online and wait for “Ready for offline use.” On Android, open Chrome’s menu and choose Install or Add to Home screen. On iPhone, choose Add to Home Screen from Safari’s Share menu.</p>
+    <p>Open the installed app online once and check that it is ready. Then try opening it again in airplane mode.</p>
   </details>
-  <footer>ارزیابی‌ها فقط در همین مرورگر ذخیره می‌شن و فعلاً در پشتیبان دفتر مسیر نیستند.</footer>
+  <footer>Practice ratings are stored in this browser and are not included in the journal backup.</footer>
 </main>
 <script type="module" src="./practice.js"></script>
 </body>

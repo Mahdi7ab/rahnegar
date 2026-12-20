@@ -2,7 +2,7 @@ const status = document.getElementById('offline-status');
 const setStatus = text => { if (status) status.textContent = text; };
 
 if (!('serviceWorker' in navigator)) {
-  setStatus('آفلاین در این نشانی فعال نیست؛ برنامه رو با HTTPS باز کن.');
+  setStatus('Offline mode is unavailable at this address. Open the app over HTTPS.');
 } else {
   function check() {
     const worker = navigator.serviceWorker.controller;
@@ -10,14 +10,14 @@ if (!('serviceWorker' in navigator)) {
     const channel = new MessageChannel();
     const timer = setTimeout(() => {
       channel.port1.close();
-      setStatus('آفلاین هنوز تأیید نشده؛ با اینترنت، صفحه رو دوباره باز کن.');
+      setStatus('Offline mode is not ready yet. Reopen this page while online.');
     }, 3500);
     channel.port1.onmessage = ({ data }) => {
       clearTimeout(timer);
       channel.port1.close();
       if (worker === navigator.serviceWorker.controller) setStatus(data.ready
-        ? 'آمادهٔ استفادهٔ آفلاین'
-        : 'فایل‌های آفلاین کامل نیستند؛ با اینترنت دوباره باز کن.');
+        ? 'Ready for offline use'
+        : 'Some offline files are missing. Reopen the app while online.');
     };
     worker.postMessage({ type: 'rahnegar-offline' }, [channel.port2]);
   }
@@ -25,10 +25,10 @@ if (!('serviceWorker' in navigator)) {
   navigator.serviceWorker.register('./sw.js').then(registration => {
     const watch = worker => worker?.addEventListener('statechange', () => {
       if (worker.state === 'redundant' && !navigator.serviceWorker.controller)
-        setStatus('آماده‌سازی آفلاین کامل نشد؛ با اینترنت دوباره باز کن.');
+        setStatus('Offline setup failed. Reopen the app while online.');
     });
     watch(registration.installing);
     registration.addEventListener('updatefound', () => watch(registration.installing));
     check();
-  }, () => setStatus('آماده‌سازی آفلاین کامل نشد؛ با اینترنت دوباره باز کن.'));
+  }, () => setStatus('Offline setup failed. Reopen the app while online.'));
 }
