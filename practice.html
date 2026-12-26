@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d22">
+  <meta name="theme-color" content="#0d1429">
   <title>Interview Practice | Rahnegar</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="manifest" href="./app.webmanifest">
@@ -12,24 +12,28 @@
 </head>
 <body>
 <main class="practice">
-  <header><a class="brand" href="./">Rahnegar</a><a href="./">Back to the trail</a></header>
+  <header><a class="brand" href="./">Rahnegar</a><nav class="home-nav" aria-label="Rahnegar sections"><a href="./dictionary.html">Dictionary</a><a href="./">Back to the trail</a></nav></header>
   <h1 id="practice-title">Interview Practice</h1>
-  <nav class="deck-nav" aria-label="Interview practice sections">
-    <a id="bank-link" href="./practice.html">Question Bank</a>
-    <a id="english-link" href="./practice.html?mode=english">English Sessions</a>
-  </nav>
-  <p class="practice-intro" id="practice-intro">Answer aloud first, then compare your answer with the sample.</p>
-  <p id="offline-status" class="offline-status muted" role="status">Preparing for offline use…</p>
-  <p id="practice-progress" class="practice-progress" aria-live="polite"></p>
-  <div class="practice-filters" aria-label="Question filters" role="group">
-    <div><label for="topic" id="topic-label">Topic</label><select id="topic"><option value="">All topics</option></select></div>
-    <div><label for="language">Card language</label><select id="language"><option value="en">English</option><option value="fa">Persian</option><option value="both">English + Persian</option></select></div>
-    <details class="practice-search">
-      <summary>Search and review <span id="advanced-active" hidden>· active</span></summary>
-      <label for="search">Search questions</label><input id="search" type="search" dir="auto" placeholder="e.g. Angular or caching">
-      <label class="review-toggle"><input id="review-only" type="checkbox"> Only questions marked for review</label>
-    </details>
-  </div>
+  <details id="practice-settings" class="practice-settings">
+    <summary>Settings <span id="advanced-active" hidden>· Filter active</span></summary>
+    <div class="settings-content">
+      <nav class="deck-nav" aria-label="Interview practice sections">
+        <a id="bank-link" href="./practice.html">Question Bank</a>
+        <a id="english-link" href="./practice.html?mode=english">English Sessions</a>
+      </nav>
+      <p class="practice-intro" id="practice-intro">Answer aloud first, then compare your answer with the sample.</p>
+      <p id="offline-status" class="offline-status muted" role="status">Preparing for offline use…</p>
+      <p id="practice-progress" class="practice-progress" aria-live="polite"></p>
+      <div class="practice-filters" aria-label="Question filters" role="group">
+        <div><label for="topic" id="topic-label">Topic</label><select id="topic"><option value="">All topics</option></select></div>
+        <div><label for="language">Card language</label><select id="language"><option value="en">English</option><option value="fa">Persian</option><option value="both">English + Persian</option></select></div>
+        <div class="practice-search">
+          <label for="search">Search questions</label><input id="search" type="search" dir="auto" placeholder="e.g. Angular or caching">
+          <label class="review-toggle"><input id="review-only" type="checkbox"> Only questions marked for review</label>
+        </div>
+      </div>
+    </div>
+  </details>
   <p id="deck-empty" class="practice-panel" role="status" hidden></p>
   <article class="practice-panel" id="practice-card" aria-label="Practice card" hidden>
     <div class="practice-meta"><span id="card-topic"></span><span id="card-count" aria-live="polite"></span></div>
@@ -37,12 +41,37 @@
     <button id="reveal" type="button" aria-expanded="false" aria-controls="solution">Show sample answer</button>
     <section id="solution" aria-labelledby="solution-title" hidden>
       <h3 id="solution-title">Sample answer</h3>
+      <div id="answer-player" class="answer-player" role="group" aria-label="Read the sample answer aloud" hidden>
+        <button id="play-en" type="button" class="ghost">Play English</button>
+        <button id="play-fa" type="button" class="ghost">Play Persian</button>
+        <label><input id="speech-slow" type="checkbox"> Slow audio</label>
+      </div>
+      <p id="answer-audio-status" role="status"></p>
       <div id="card-answer"></div>
       <div class="practice-rating" aria-label="Rate your answer" role="group">
         <button type="button" class="ghost" id="review" aria-pressed="false">Needs review</button>
         <button type="button" class="ghost" id="known" aria-pressed="false">I know it</button>
       </div>
     </section>
+    <details id="word-lookup" class="word-lookup">
+      <summary>Word meaning and pronunciation</summary>
+      <p id="lookup-hint" class="muted">Double-click or double-tap an English word.</p>
+      <button id="tap-lookup" class="ghost" type="button" aria-pressed="false">Tap to look up words</button>
+      <form id="lookup-form" class="word-form">
+        <label for="word-input">English word</label>
+        <div><input id="word-input" type="text" spellcheck="false" maxlength="60" required><button type="submit" class="ghost">Look up</button></div>
+      </form>
+      <div id="word-result" class="word-result" hidden>
+        <div aria-live="polite">
+          <p><strong id="selected-word"></strong> <span id="word-ipa" class="muted"></span></p>
+          <p id="word-meaning" lang="fa" dir="rtl"></p>
+          <p id="word-base" class="muted"></p>
+          <p id="word-missing" class="muted" hidden>Meaning not in the offline glossary. You can still listen to the word.</p>
+        </div>
+        <button id="play-word" class="ghost" type="button">Play pronunciation</button> <a id="open-dictionary" href="./dictionary.html">Open in Dictionary</a>
+        <p id="word-audio-status" role="status"></p>
+      </div>
+    </details>
     <nav class="practice-nav" aria-label="Question navigation">
       <button type="button" class="ghost" id="previous">Previous question</button>
       <button type="button" class="ghost" id="next-card">Next question</button>

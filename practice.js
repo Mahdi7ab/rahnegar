@@ -1,6 +1,7 @@
 import { cards as bankCards, topics as bankTopics } from './interview-bank.js';
 import { englishCards, sessions } from './angular-english.js';
 import './offline.js';
+import { clearSpeech, setSpeakableText, updatePlayer } from './pronunciation.js';
 
 const $ = id => document.getElementById(id);
 const number = new Intl.NumberFormat('en-US');
@@ -31,7 +32,7 @@ if (english) {
   topic.options[0].textContent = 'All sessions';
   locale.replaceChildren(new Option('English', 'en'), new Option('English + Persian', 'both'));
 }
-const sessionOptions = ['1 · Fundamentals', '2 · Components', '3 · RxJS and APIs', '4 · Testing and speed', '5 · Architecture'];
+const sessionOptions = ['1 · Fundamentals', '2 · Components', '3 · RxJS and APIs', '4 · Testing and speed', '5 · Architecture', '6 · Routing', '7 · Production'];
 for (const [index, [value, label]] of Object.entries(topics).entries()) {
   topic.add(new Option(english ? sessionOptions[index] : value === 'career' ? 'Intro & Behavioral' : label, value));
 }
@@ -71,18 +72,20 @@ function bilingual(node, persianText, englishText) {
     const part = document.createElement(tag);
     part.lang = lang;
     part.dir = lang === 'en' ? 'ltr' : 'rtl';
-    part.textContent = lang === 'en' ? englishText : persianText;
+    setSpeakableText(part, lang === 'en' ? englishText : persianText, lang);
     return part;
   }));
 }
 
 function showSolution(show) {
+  if (!show) clearSpeech();
   solution.hidden = !show;
   reveal.setAttribute('aria-expanded', String(show));
   reveal.textContent = show ? 'Hide answer' : 'Show sample answer';
 }
 
 function render({ reset = true, focus = false } = {}) {
+  clearSpeech();
   const previouslyShown = currentId;
   const tokens = normalize(search.value).split(/\s+/).filter(Boolean);
   $("advanced-active").hidden = !tokens.length && !reviewOnly.checked;
@@ -108,6 +111,7 @@ function render({ reset = true, focus = false } = {}) {
   $('card-count').textContent = `Question ${number.format(index + 1)} of ${number.format(visible.length)}`;
   bilingual(question, card.qFa, card.qEn);
   bilingual($('card-answer'), card.aFa, card.aEn);
+  updatePlayer($('card-answer'));
   for (const id of ['review', 'known']) $(id).setAttribute('aria-pressed', String(ratings.get(card.id) === id));
   // aria-disabled keeps the activated control focusable when moving to a boundary.
   $('previous').setAttribute('aria-disabled', String(index === 0));

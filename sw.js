@@ -1,9 +1,9 @@
-const files = ['index.html', 'practice.html', 'style.css', 'app.js', 'practice.js', 'interview-bank.js', 'angular-english.js',
+const files = ['index.html', 'practice.html', 'dictionary.html', 'dictionary.js', 'style.css', 'app.js', 'practice.js', 'interview-bank.js', 'angular-english.js', 'pronunciation.js', 'vocabulary.js',
   'offline.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'app.webmanifest',
   'Vazir-Regular.woff2', 'Vazir-Bold.woff2'];
 const scope = new URL(self.registration.scope);
 const cachePrefix = `rahnegar:${scope.pathname}:`;
-const cacheName = cachePrefix + 'v5';
+const cacheName = cachePrefix + 'v9';
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files.map(file =>

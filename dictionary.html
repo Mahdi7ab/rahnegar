@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1429">
+  <title>Offline Dictionary | Rahnegar</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+<main class="practice dictionary">
+  <header><a class="brand" href="./">Rahnegar</a><a href="./practice.html">Interview Practice</a></header>
+  <h1>Offline Dictionary</h1>
+  <p class="practice-intro">Look up English words or Persian meanings. This dictionary focuses on interview and software vocabulary.</p>
+  <p id="offline-status" class="offline-status muted" role="status">Preparing for offline use…</p>
+  <form id="dictionary-search" class="word-form" role="search">
+    <label for="dictionary-query">English or Persian</label>
+    <div><input id="dictionary-query" type="search" dir="auto" maxlength="80" spellcheck="false" placeholder="e.g. architecture or معماری"><button type="submit">Search</button></div>
+  </form>
+  <p id="dictionary-status" class="muted dictionary-status" role="status"></p>
+  <ul id="dictionary-results" class="dictionary-results" aria-label="Dictionary results"></ul>
+  <button id="dictionary-more" class="ghost" type="button" hidden>Show more results</button>
+  <p id="dictionary-audio" role="status"></p>
+</main>
+<script type="module" src="./dictionary.js"></script>
+</body>
+</html>
