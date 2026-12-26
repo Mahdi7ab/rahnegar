@@ -18,6 +18,7 @@ function stop() {
   const previous = active;
   active = undefined;
   if (!previous) return;
+  previous.button.dataset.icon = 'sound';
   previous.button.textContent = previous.label;
   speech.cancel();
 }
@@ -47,6 +48,7 @@ function listen(text, language, button, status) {
   utterance.rate = slow.checked ? 0.75 : 0.95;
   function finish(error) {
     if (active?.utterance !== utterance) return;
+    button.dataset.icon = 'sound';
     button.textContent = active.label;
     active = undefined;
     if (error) status.textContent = 'Audio could not play. Check that a voice for this language is installed on your device.';
@@ -54,6 +56,7 @@ function listen(text, language, button, status) {
   utterance.onend = () => finish(false);
   utterance.onerror = () => finish(true);
   active = {utterance, button, label: button.textContent};
+  button.dataset.icon = 'stop';
   button.textContent = 'Stop audio';
   try { speech.speak(utterance); } catch { finish(true); }
 }

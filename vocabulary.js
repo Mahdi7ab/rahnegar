@@ -469,10 +469,12 @@ export function searchDictionary(query) {
   if (!key) return [];
   const persian = /[\u0600-\u06ff]/.test(key);
   const base = !persian && lookupWord(query)?.base;
+  const compact = key.replaceAll(' ', '');
   const results = searchIndex.flatMap(({entry,en,fa}) => {
     const text = persian ? fa : en;
-    const a = text.replaceAll(' ', ''), b = key.replaceAll(' ', '');
-    const score = text === key ? 0 : (text === base || a === b) ? 1 : text.startsWith(key) ? 2 : (text.includes(key) || (persian && b.length > 2 && a.includes(b))) ? 3 : -1;
+    const a = text.replaceAll(' ', ''), b = compact;
+    const exactMeaning = persian && fa.split(/[؛،/]/).some(part => part.trim() === key);
+    const score = text === key || exactMeaning ? 0 : (text === base || a === b) ? 1 : text.startsWith(key) ? 2 : (text.includes(key) || (persian && b.length > 2 && a.includes(b))) ? 3 : -1;
     return score < 0 ? [] : [{entry,score}];
   });
   return results.sort((a,b) => a.score-b.score || a.entry.word.localeCompare(b.entry.word,'en')).map(({entry}) => entry);

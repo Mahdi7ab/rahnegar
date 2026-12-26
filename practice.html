@@ -12,14 +12,62 @@
 </head>
 <body>
 <main class="practice">
-  <header><a class="brand" href="./">Rahnegar</a><nav class="home-nav" aria-label="Rahnegar sections"><a href="./dictionary.html">Dictionary</a><a href="./">Back to the trail</a></nav></header>
+  <header><a class="brand" href="./" data-icon="mountain">Rahnegar</a><nav class="home-nav" aria-label="Rahnegar sections"><a href="./dictionary.html" data-icon="book">Dictionary</a><a href="./" data-icon="left">Back to the trail</a></nav></header>
   <h1 id="practice-title">Interview Practice</h1>
+  <p id="deck-empty" class="practice-panel" role="status" hidden></p>
+  <article class="practice-panel" id="practice-card" aria-label="Practice card" hidden>
+    <div class="practice-meta"><span id="card-topic"></span><span id="card-count" aria-live="polite"></span></div>
+    <h2 id="card-question" tabindex="-1"></h2>
+    <p id="card-history" class="muted" hidden></p>
+    <div class="practice-actions">
+      <button id="reveal" data-icon="eye" type="button" aria-expanded="false" aria-controls="solution">Show answer</button>
+      <div class="practice-rating" aria-label="Rate your answer" role="group">
+        <button type="button" class="ghost" id="review" data-icon="review" aria-pressed="false">Needs review</button>
+        <button type="button" class="ghost" id="known" data-icon="check" aria-pressed="false">I know it</button>
+      </div>
+      <nav class="practice-nav" aria-label="Question navigation">
+      <button type="button" class="ghost" id="previous" data-icon="left">Previous</button>
+      <button type="button" class="ghost" id="next-card" data-icon="right">Next</button>
+      <button type="button" id="next-session" data-icon="right" hidden>Next session</button>
+      </nav>
+    </div>
+    <section id="solution" aria-labelledby="solution-title" hidden>
+      <h3 id="solution-title">Sample answer</h3>
+      <div id="answer-player" class="answer-player" role="group" aria-label="Read the sample answer aloud" hidden>
+        <button id="play-en" data-icon="sound" type="button" class="ghost">Play English</button>
+        <button id="play-fa" data-icon="sound" type="button" class="ghost">Play Persian</button>
+        <label><input id="speech-slow" type="checkbox"> Slow audio</label>
+      </div>
+      <p id="answer-audio-status" role="status"></p>
+      <div id="card-answer"></div>
+    </section>
+    <details id="word-lookup" class="word-lookup">
+      <summary data-icon="book">Word meaning and pronunciation</summary>
+      <p id="lookup-hint" class="muted">Double-click or double-tap an English word.</p>
+      <button id="tap-lookup" class="ghost" type="button" aria-pressed="false">Tap to look up words</button>
+      <form id="lookup-form" class="word-form">
+        <label for="word-input">English word</label>
+        <div><input id="word-input" type="text" spellcheck="false" maxlength="60" required><button type="submit" class="ghost" data-icon="search">Look up</button></div>
+      </form>
+      <div id="word-result" class="word-result" hidden>
+        <div aria-live="polite">
+          <p><strong id="selected-word"></strong> <span id="word-ipa" class="muted"></span></p>
+          <p id="word-meaning" lang="fa" dir="rtl"></p>
+          <p id="word-base" class="muted"></p>
+          <p id="word-missing" class="muted" hidden>Meaning not in the offline glossary. You can still listen to the word.</p>
+        </div>
+        <button id="play-word" data-icon="sound" class="ghost" type="button">Play pronunciation</button> <a id="open-dictionary" href="./dictionary.html">Open in Dictionary</a>
+        <p id="word-audio-status" role="status"></p>
+      </div>
+    </details>
+  </article>
+  <p id="practice-notice" role="status"></p>
   <details id="practice-settings" class="practice-settings">
-    <summary>Settings <span id="advanced-active" hidden>· Filter active</span></summary>
+    <summary data-icon="settings">Settings <span id="advanced-active" hidden>· Filter active</span></summary>
     <div class="settings-content">
       <nav class="deck-nav" aria-label="Interview practice sections">
-        <a id="bank-link" href="./practice.html">Question Bank</a>
-        <a id="english-link" href="./practice.html?mode=english">English Sessions</a>
+        <a id="bank-link" href="./practice.html" data-icon="chat">Question Bank</a>
+        <a id="english-link" href="./practice.html?mode=english" data-icon="sound">English Sessions</a>
       </nav>
       <p class="practice-intro" id="practice-intro">Answer aloud first, then compare your answer with the sample.</p>
       <p id="offline-status" class="offline-status muted" role="status">Preparing for offline use…</p>
@@ -34,51 +82,25 @@
       </div>
     </div>
   </details>
-  <p id="deck-empty" class="practice-panel" role="status" hidden></p>
-  <article class="practice-panel" id="practice-card" aria-label="Practice card" hidden>
-    <div class="practice-meta"><span id="card-topic"></span><span id="card-count" aria-live="polite"></span></div>
-    <h2 id="card-question" tabindex="-1"></h2>
-    <button id="reveal" type="button" aria-expanded="false" aria-controls="solution">Show sample answer</button>
-    <section id="solution" aria-labelledby="solution-title" hidden>
-      <h3 id="solution-title">Sample answer</h3>
-      <div id="answer-player" class="answer-player" role="group" aria-label="Read the sample answer aloud" hidden>
-        <button id="play-en" type="button" class="ghost">Play English</button>
-        <button id="play-fa" type="button" class="ghost">Play Persian</button>
-        <label><input id="speech-slow" type="checkbox"> Slow audio</label>
-      </div>
-      <p id="answer-audio-status" role="status"></p>
-      <div id="card-answer"></div>
-      <div class="practice-rating" aria-label="Rate your answer" role="group">
-        <button type="button" class="ghost" id="review" aria-pressed="false">Needs review</button>
-        <button type="button" class="ghost" id="known" aria-pressed="false">I know it</button>
-      </div>
-    </section>
-    <details id="word-lookup" class="word-lookup">
-      <summary>Word meaning and pronunciation</summary>
-      <p id="lookup-hint" class="muted">Double-click or double-tap an English word.</p>
-      <button id="tap-lookup" class="ghost" type="button" aria-pressed="false">Tap to look up words</button>
-      <form id="lookup-form" class="word-form">
-        <label for="word-input">English word</label>
-        <div><input id="word-input" type="text" spellcheck="false" maxlength="60" required><button type="submit" class="ghost">Look up</button></div>
-      </form>
-      <div id="word-result" class="word-result" hidden>
-        <div aria-live="polite">
-          <p><strong id="selected-word"></strong> <span id="word-ipa" class="muted"></span></p>
-          <p id="word-meaning" lang="fa" dir="rtl"></p>
-          <p id="word-base" class="muted"></p>
-          <p id="word-missing" class="muted" hidden>Meaning not in the offline glossary. You can still listen to the word.</p>
-        </div>
-        <button id="play-word" class="ghost" type="button">Play pronunciation</button> <a id="open-dictionary" href="./dictionary.html">Open in Dictionary</a>
-        <p id="word-audio-status" role="status"></p>
-      </div>
-    </details>
-    <nav class="practice-nav" aria-label="Question navigation">
-      <button type="button" class="ghost" id="previous">Previous question</button>
-      <button type="button" class="ghost" id="next-card">Next question</button>
-      <button type="button" id="next-session" hidden>Next session</button>
-    </nav>
-  </article>
-  <p id="practice-notice" role="status"></p>
+  <details id="hands-free" class="practice-settings">
+    <summary data-icon="sound">Listen hands-free</summary>
+    <div class="settings-content">
+      <p class="muted">Play an English topic or session. Each question is followed by a short thinking pause and its sample answer, then the next question plays automatically.</p>
+      <label for="listening-track">Audio playlist</label>
+      <select id="listening-track" disabled></select>
+      <audio id="listening-player" class="listening-player" controls preload="none" aria-label="Interview playlist player"></audio>
+      <p id="listening-status" class="muted" role="status">Loading playlists…</p>
+      <p class="muted">Start playback before locking your phone. Background playback depends on your browser and device settings. Listening does not change your practice history.</p>
+    </div>
+  </details>
+  <details id="practice-history" class="practice-settings practice-history">
+    <summary data-icon="history">Practice History <span id="history-count"></span></summary>
+    <div class="settings-content">
+      <p class="muted">After answering aloud, choose “I know it” or “Needs review” to log your practice.</p>
+      <p id="history-empty" class="muted">No questions logged yet.</p>
+      <ul id="history-list" aria-label="Practiced questions"></ul>
+    </div>
+  </details>
   <details class="practice-help">
     <summary>How do I install this on my phone?</summary>
     <p>Open the app online and wait for “Ready for offline use.” On Android, open Chrome’s menu and choose Install or Add to Home screen. On iPhone, choose Add to Home Screen from Safari’s Share menu.</p>
@@ -87,5 +109,6 @@
   <footer>Practice ratings are stored in this browser and are not included in the journal backup.</footer>
 </main>
 <script type="module" src="./practice.js"></script>
+<script type="module" src="./listening.js"></script>
 </body>
 </html>

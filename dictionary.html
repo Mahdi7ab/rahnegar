@@ -11,17 +11,26 @@
 </head>
 <body>
 <main class="practice dictionary">
-  <header><a class="brand" href="./">Rahnegar</a><a href="./practice.html">Interview Practice</a></header>
+  <header><a class="brand" href="./" data-icon="mountain">Rahnegar</a><a href="./practice.html" data-icon="chat">Interview Practice</a></header>
   <h1>Offline Dictionary</h1>
   <p class="practice-intro">Look up English words or Persian meanings. This dictionary focuses on interview and software vocabulary.</p>
   <p id="offline-status" class="offline-status muted" role="status">Preparing for offline use…</p>
   <form id="dictionary-search" class="word-form" role="search">
     <label for="dictionary-query">English or Persian</label>
-    <div><input id="dictionary-query" type="search" dir="auto" maxlength="80" spellcheck="false" placeholder="e.g. architecture or معماری"><button type="submit">Search</button></div>
+    <div><input id="dictionary-query" type="search" dir="auto" maxlength="80" spellcheck="false" placeholder="e.g. architecture or معماری"><button type="submit" data-icon="search">Search</button></div>
   </form>
+  <div class="dictionary-tools" role="group" aria-label="Dictionary view">
+    <button id="saved-only" type="button" class="ghost" data-icon="bookmark" aria-pressed="false">Saved words</button>
+    <button id="dictionary-clear" type="button" class="ghost" hidden data-icon="close">Clear search</button>
+  </div>
+  <div id="dictionary-examples" class="dictionary-tools" aria-label="Example searches">
+    <span class="muted">Try:</span>
+    <button type="button" class="ghost" data-query="architecture">architecture</button>
+    <button type="button" class="ghost" data-query="دسترس‌پذیری" lang="fa" dir="rtl">دسترس‌پذیری</button>
+  </div>
   <p id="dictionary-status" class="muted dictionary-status" role="status"></p>
   <ul id="dictionary-results" class="dictionary-results" aria-label="Dictionary results"></ul>
-  <button id="dictionary-more" class="ghost" type="button" hidden>Show more results</button>
+  <button id="dictionary-more" class="ghost" type="button" hidden data-icon="down">Show more results</button>
   <p id="dictionary-audio" role="status"></p>
 </main>
 <script type="module" src="./dictionary.js"></script>
